@@ -112,17 +112,33 @@
 	<h3 class="major"><span class="unitno">Unit 4</span> Data cleaning and transformation</h3>
 	
 	<div class="meta">
-		<div><span>Artefact type</span>Formative quiz</div>
-		<div><span>Learning outcome</span>LO3</div>
+		<div><span>Artefact type</span>Formative quiz and lecture notes</div>
+		<div><span>Learning outcome</span>LO1, LO2, LO3</div>
 		<div><span>Status</span>Complete</div>
 	</div>
-	<p>Unit 4 introduced data cleaning and transformation, using the data management pipeline as a guide to cleaning data, the factors that affect cleaning, and the requirements for automating data design and processing. As part of the unit I completed the Data Management Pipeline test, a formative quiz on the Python building blocks and working practices behind a data pipeline. The first question matched Python tools to their uses: the csv writer object for saving data to CSV, <code>strptime</code> and <code>strftime</code> for converting between dates and strings, <code>in</code> and <code>not in</code> for membership tests, list generators for quick cleaning, string formatting for readable numbers, and dictionary values. The second question matched best practices to their descriptions: clear naming, PEP 8 imports and syntax, documentation, testing with example data, reusable helper functions, version control and logical repository organisation. I finished it on 4 December 2026 in just under seven minutes and scored 10 out of 10 (100%) on my first attempt.</p>
+	<p>Unit 4 introduced data cleaning and transformation, using the data management pipeline as a guide to cleaning data, the factors that affect cleaning, and the requirements for automating data design and processing. As part of the unit I completed the Data Management Pipeline test, a formative quiz on the Python building blocks and working practices behind a data pipeline. The first question matched Python tools to their uses: the csv writer object for saving data to CSV, strptime and strftime for converting between dates and strings, in and not in for membership tests, list generators for quick cleaning, string formatting for readable numbers, and dictionary values. The second question matched best practices to their descriptions: clear naming, PEP 8 imports and syntax, documentation, testing with example data, reusable helper functions, version control and logical repository organisation. I finished it on 4 December 2026 in just under seven minutes and scored 10 out of 10 (100%) on my first attempt.</p>
 	<div class="evidence">
-		<figure><img src="images/unit04-quiz-result.png" alt="Quiz summary: finished 4 December 2026, 6 minutes 56 seconds, marks 2 out of 2, grade 10 out of 10 (100%)" /><figcaption>Quiz result</figcaption></figure>
-		<figure><img src="images/unit04-quiz-q1.png" alt="Question 1 feedback: Python tools matched to their uses, marked correct" /><figcaption>Question 1: Python tools for data handling</figcaption></figure>
-		<figure><img src="images/unit04-quiz-q2.png" alt="Question 2 feedback: Python best practices matched to their descriptions, marked correct" /><figcaption>Question 2: Python best practices</figcaption></figure>
+		<figure><figcaption>Quiz result</figcaption><a href="images/unit04-quiz-result.png" target="_blank" rel="noopener"><img src="images/unit04-quiz-result.png" alt="Quiz summary: finished 4 December 2026, 6 minutes 56 seconds, marks 2 out of 2, grade 10 out of 10 (100%)" /></a></figure>
+		<figure><figcaption>Question 1: Python tools</figcaption><a href="images/unit04-quiz-q1.png" target="_blank" rel="noopener"><img src="images/unit04-quiz-q1.png" alt="Question 1 feedback: Python tools matched to their uses, marked correct" /></a></figure>
+		<figure><figcaption>Question 2: Best practices</figcaption><a href="images/unit04-quiz-q2.png" target="_blank" rel="noopener"><img src="images/unit04-quiz-q2.png" alt="Question 2 feedback: Python best practices matched to their descriptions, marked correct" /></a></figure>
 	</div>
-	<p><strong>What I learned:</strong> a pipeline is only as reliable as the code behind it, so practices such as testing functions on example data, version control and consistent date parsing reduce the risk of errors being silently passed through to later stages of the analysis.</p>
+	<p class="small">Select a screenshot to open it at full size.</p>
+	<h4>Lecture notes: data cleaning and the data management pipeline</h4>
+	<p>My notes from the Unit 4 lecturecast follow the data management pipeline from start to finish. Huxley (2020) defines data cleaning as quantitatively checking that a dataset holds accurate information, which covers checking, coding and inputting the data and handling missing or incomplete values.</p>
+	<table>
+		<thead><tr><th>Pipeline stage</th><th>Key points from my notes</th></tr></thead>
+		<tbody>
+			<tr><td>Capturing raw data</td><td>Extracting data from its primary sources, such as files, web pages and software. The integrity of the source is critical, so it must be verified.</td></tr>
+			<tr><td>Data cleaning</td><td>Checking the source, parsing, removing duplicates and redundancies, and scraping. Capturing header information enables logical, semantically relevant processing.</td></tr>
+			<tr><td>Data integration</td><td>Pulling data from different sources together into one unified view.</td></tr>
+			<tr><td>Database design</td><td>Modelling the data in a database management system so that it can be stored, accessed, manipulated and retrieved.</td></tr>
+			<tr><td>Data analysis</td><td>Deciphering the data to find new meaning that is relevant to the organisation&rsquo;s business logic.</td></tr>
+			<tr><td>Presentation and visualisation</td><td>Turning results into graphical outputs that are easy to understand.</td></tr>
+		</tbody>
+	</table>
+	<p>The practical cleaning steps covered were replacing short headers with semantically meaningful ones (using a loop to map the data row keys to readable headers), formatting the data, examining values for outliers and bad records, checking data types for inconsistencies (for example, a birth year stored as text), finding duplicates and testing uniqueness with NumPy, and using fuzzy matching to compare similar strings. The cleaned data is then saved to a new CSV file. Because cleaning is repetitive, the lecture recommended scripting it in Python so that the process is explicit and can be repeated. The four tips were to find outliers, vet your source, match strings and look for patterns.</p>
+	<p>The notes also cover what to consider when cleaning data for an organisation: data limitations in their socio-technical context (including established practices that resist change and compatibility issues with Platform as a Service), data models and database architecture, available capacity and computing power, and security and compliance obligations such as GDPR.</p>
+	<p><strong>What I learned:</strong> a pipeline is only as reliable as the code behind it, so practices such as testing functions on example data, version control and consistent date parsing reduce the risk of errors being silently passed through to later stages of the analysis. Cleaning is also not purely technical: the source has to be trusted, and legal obligations such as GDPR shape what data can be kept and how.</p>
 </section>
 
 <section class="unit" id="unit5">
