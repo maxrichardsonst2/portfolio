@@ -121,3 +121,9 @@ table.map td:first-child { width: 70%; }
 }
 .wordbar.over { background: #c0392b; }
 .refs li { margin-bottom: 1em; }
+
+/* Evidence screenshots */
+.evidence { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1em; margin: 0 0 1.25em 0; }
+.evidence figure { margin: 0; }
+.evidence img { width: 100%; height: auto; border-radius: 0.35em; border: 1px solid rgba(255,255,255,0.15); background: #fff; }
+.evidence figcaption { font-size: 0.8em; opacity: 0.7; margin-top: 0.4em; }
