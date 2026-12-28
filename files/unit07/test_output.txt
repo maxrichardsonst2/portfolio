@@ -1,0 +1,95 @@
+Foreign keys enabled: 1   Row counts: {'Student': 5, 'Teacher': 5, 'Course': 5, 'Enrolment': 15}
+
+Test 1: Enrol a student that does not exist
+  SQL: INSERT INTO Enrolment VALUES (9999,1,'BCS')
+  Result: REJECTED: FOREIGN KEY constraint failed
+
+Test 2: Enrol a student on a course that does not exist
+  SQL: INSERT INTO Enrolment VALUES (1001,99,'BCS')
+  Result: REJECTED: FOREIGN KEY constraint failed
+
+Test 3: Add a course with a non-existent teacher
+  SQL: INSERT INTO Course VALUES (6,'History',42)
+  Result: REJECTED: FOREIGN KEY constraint failed
+
+Test 4: Duplicate primary key (StudentNumber)
+  SQL: INSERT INTO Student VALUES (1001,'Impostor',60,'No','2000-01-01')
+  Result: REJECTED: UNIQUE constraint failed: Student.StudentNumber
+
+Test 5: Same student enrolled on same course twice (composite PK)
+  SQL: INSERT INTO Enrolment VALUES (1001,1,'BCS')
+  Result: REJECTED: UNIQUE constraint failed: Enrolment.StudentNumber, Enrolment.CourseID
+
+Test 6: Duplicate course name (candidate key UNIQUE)
+  SQL: INSERT INTO Course VALUES (7,'Maths',1)
+  Result: REJECTED: UNIQUE constraint failed: Course.CourseName
+
+Test 7: Delete a teacher who still teaches a course (RESTRICT)
+  SQL: DELETE FROM Teacher WHERE TeacherID=2
+  Result: REJECTED: FOREIGN KEY constraint failed
+
+Test 8: Delete a course that has enrolments (RESTRICT)
+  SQL: DELETE FROM Course WHERE CourseID=2
+  Result: REJECTED: FOREIGN KEY constraint failed
+
+Test 9: Invalid Support value (CHECK)
+  SQL: INSERT INTO Student VALUES (1006,'Test',50,'Maybe','2000-01-01')
+  Result: REJECTED: CHECK constraint failed: Support IN ('Yes','No')
+
+Test 10: Exam score out of range (CHECK)
+  SQL: INSERT INTO Student VALUES (1006,'Test',150,'No','2000-01-01')
+  Result: REJECTED: CHECK constraint failed: ExamScore BETWEEN 0 AND 100
+
+Test 11: NULL in a NOT NULL column
+  SQL: INSERT INTO Student VALUES (1006,NULL,50,'No','2000-01-01')
+  Result: REJECTED: NOT NULL constraint failed: Student.StudentName
+
+Test 12: Update an enrolment to a non-existent course
+  SQL: UPDATE Enrolment SET CourseID=99 WHERE StudentNumber=1001 AND CourseID=1
+  Result: REJECTED: FOREIGN KEY constraint failed
+
+Test 13: Valid: add a new student
+  SQL: INSERT INTO Student VALUES (1006,'Test Student',65,'No','2000-01-01')
+  Result: ACCEPTED
+
+Test 14: Valid: enrol the new student on Music
+  SQL: INSERT INTO Enrolment VALUES (1006,5,'AQA')
+  Result: ACCEPTED
+
+Test 15: Valid: delete the new student (ON DELETE CASCADE removes their enrolment)
+  SQL: DELETE FROM Student WHERE StudentNumber=1006
+  Result: ACCEPTED -> enrolments left for 1006: 0
+
+Test 16: Valid: change a teacher ID (ON UPDATE CASCADE updates Course)
+  SQL: UPDATE Teacher SET TeacherID=22 WHERE TeacherID=2
+  Result: ACCEPTED -> Maths TeacherID now 22
+
+Test 17: Restore teacher ID
+  SQL: UPDATE Teacher SET TeacherID=2 WHERE TeacherID=22
+  Result: ACCEPTED
+
+PRAGMA foreign_key_check -> no violations
+Row counts after tests: {'Student': 5, 'Teacher': 5, 'Course': 5, 'Enrolment': 15}
+
+Join query rebuilding the original table:
+SELECT s.StudentNumber, s.StudentName, s.ExamScore, s.Support, s.DateOfBirth, c.CourseName, e.ExamBoard, t.TeacherName
+FROM Student s JOIN Enrolment e ON e.StudentNumber=s.StudentNumber JOIN Course c ON c.CourseID=e.CourseID JOIN Teacher t ON t.TeacherID=c.TeacherID
+ORDER BY s.StudentNumber, c.CourseID
+  (1001, 'Bob Baker', 78, 'No', '2001-08-25', 'Computer Science', 'BCS', 'Mr Jones')
+  (1001, 'Bob Baker', 78, 'No', '2001-08-25', 'Maths', 'EdExcel', 'Ms Parker')
+  (1001, 'Bob Baker', 78, 'No', '2001-08-25', 'Physics', 'OCR', 'Mr Peters')
+  (1002, 'Sally Davies', 55, 'Yes', '1999-10-02', 'Maths', 'AQA', 'Ms Parker')
+  (1002, 'Sally Davies', 55, 'Yes', '1999-10-02', 'Biology', 'WJEC', 'Mrs Patel')
+  (1002, 'Sally Davies', 55, 'Yes', '1999-10-02', 'Music', 'AQA', 'Ms Daniels')
+  (1003, 'Mark Hanmill', 90, 'No', '1995-06-05', 'Computer Science', 'BCS', 'Mr Jones')
+  (1003, 'Mark Hanmill', 90, 'No', '1995-06-05', 'Maths', 'EdExcel', 'Ms Parker')
+  (1003, 'Mark Hanmill', 90, 'No', '1995-06-05', 'Physics', 'OCR', 'Mr Peters')
+  (1004, 'Anas Ali', 70, 'No', '1980-08-03', 'Maths', 'AQA', 'Ms Parker')
+  (1004, 'Anas Ali', 70, 'No', '1980-08-03', 'Physics', 'OCR', 'Mr Peters')
+  (1004, 'Anas Ali', 70, 'No', '1980-08-03', 'Biology', 'WJEC', 'Mrs Patel')
+  (1005, 'Cheuk Yin', 45, 'Yes', '2002-05-01', 'Computer Science', 'BCS', 'Mr Jones')
+  (1005, 'Cheuk Yin', 45, 'Yes', '2002-05-01', 'Maths', 'EdExcel', 'Ms Parker')
+  (1005, 'Cheuk Yin', 45, 'Yes', '2002-05-01', 'Music', 'AQA', 'Ms Daniels')
+  15 rows (expected 15 - matches the 1NF table)
+
+Summary: T1 PASS, T2 PASS, T3 PASS, T4 PASS, T5 PASS, T6 PASS, T7 PASS, T8 PASS, T9 PASS, T10 PASS, T11 PASS, T12 PASS, T13 PASS, T14 PASS, T15 PASS, T16 PASS, T17 PASS, T18 PASS

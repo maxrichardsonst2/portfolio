@@ -55,13 +55,13 @@
 
 <p>One artefact (or more) from each unit, with a short note on what it shows. Select a unit to jump to it.</p>
 <div class="unit-grid">
-<a class="unit-card" href="#unit1"><span class="num">01</span><span class="ttl">[EDIT: unit title]</span><span class="pill">Unit</span></a>
+<a class="unit-card" href="#unit1"><span class="num">01</span><span class="ttl">The data collection process</span><span class="pill">Unit</span></a>
 <a class="unit-card" href="#unit2"><span class="num">02</span><span class="ttl">[EDIT: unit title]</span><span class="pill">Unit</span></a>
-<a class="unit-card" href="#unit3"><span class="num">03</span><span class="ttl">[EDIT: unit title]</span><span class="pill">Unit</span></a>
+<a class="unit-card" href="#unit3"><span class="num">03</span><span class="ttl">Web scraping</span><span class="pill">Unit</span></a>
 <a class="unit-card" href="#unit4"><span class="num">04</span><span class="ttl">Data cleaning and transformation</span><span class="pill">Unit</span></a>
 <a class="unit-card" href="#unit5"><span class="num">05</span><span class="ttl">[EDIT: unit title]</span><span class="pill">Unit</span></a>
 <a class="unit-card" href="#unit6"><span class="num">06</span><span class="ttl">Team project proposal</span><span class="pill key">Proposal</span></a>
-<a class="unit-card" href="#unit7"><span class="num">07</span><span class="ttl">[EDIT: unit title]</span><span class="pill">Unit</span></a>
+<a class="unit-card" href="#unit7"><span class="num">07</span><span class="ttl">Normalisation and database build</span><span class="pill">Unit</span></a>
 <a class="unit-card" href="#unit8"><span class="num">08</span><span class="ttl">[EDIT: unit title]</span><span class="pill">Unit</span></a>
 <a class="unit-card" href="#unit9"><span class="num">09</span><span class="ttl">[EDIT: unit title]</span><span class="pill">Unit</span></a>
 <a class="unit-card" href="#unit10"><span class="num">10</span><span class="ttl">[EDIT: unit title]</span><span class="pill">Unit</span></a>
@@ -70,16 +70,21 @@
 </div>
 
 <section class="unit" id="unit1">
-	<h3 class="major"><span class="unitno">Unit 1</span> [EDIT: unit title]</h3>
+	<h3 class="major"><span class="unitno">Unit 1</span> The data collection process</h3>
 	
 	<div class="meta">
-		<div><span>Artefact type</span><!-- EDIT: pick one: Discussion / Technical activity / Wiki / Team meeting / Feedback / Formative quiz -->Discussion or technical activity</div>
-		<div><span>Learning outcome</span><!-- EDIT: e.g. LO1 -->LO1</div>
-		<div><span>Status</span>To add</div>
+		<div><span>Artefact type</span>Collaborative discussion</div>
+		<div><span>Learning outcome</span>LO1, LO2</div>
+		<div><span>Status</span>Initial post to add</div>
 	</div>
-	<div class="placeholder"><span class="tag">ADD</span> Short description (3-4 sentences): what you did in Unit 1, what the task was, what the result showed.</div>
-	<div class="placeholder"><span class="tag">EVIDENCE</span> Evidence: a screenshot (images/unitXX.png), a code snippet, a link to your notebook or a file in this repo.</div>
-	<div class="placeholder"><span class="tag">LEARNED</span> One line on limitations, risks or opportunities in data wrangling that this unit made you think about, and any peer or tutor feedback you got.</div>
+	<p>Collaborative Discussion 1 ran across Units 1 to 3 and looked at the data collection process for the Internet of Things (IoT). I replied to two peers on how far automated pipelines can be trusted to clean sensor data.</p>
+	<ul>
+		<li><strong>Response 1:</strong> documentation does not have to conflict with automation if raw data is kept, each cleaning step is versioned and suspicious values are flagged instead of deleted. I also argued that validating data at the edge (Shi et al., 2016) can discard the rare events the sensors exist to capture, because legitimate extremes can look like outliers (Huxley, 2020).</li>
+		<li><strong>Response 2:</strong> transparency matters more than perfect cleaning, so a data-quality report should accompany IoT outputs. I questioned whether cleaning with large language models (Zhang, Huang and Wu, 2025) suits numeric, time-based sensor errors such as drift (Teh, Kempa-Liehr and Wang, 2020).</li>
+	</ul>
+	<p><strong>Evidence:</strong> <a href="files/unit01/peer-response-1.pdf" target="_blank" rel="noopener">Peer response 1 (PDF)</a> and <a href="files/unit01/peer-response-2.pdf" target="_blank" rel="noopener">Peer response 2 (PDF)</a>. Peers&rsquo; names have been removed.</p>
+	<div class="placeholder"><span class="tag">EVIDENCE</span> Your initial post for Collaborative Discussion 1, and any replies or tutor feedback you received.</div>
+	<p><strong>What I learned:</strong> deciding what counts as an error is a judgement with consequences. Deleting extremes automatically can bias the results, and the risk may pass to the people who rely on the data.</p>
 </section>
 
 <section class="unit" id="unit2">
@@ -96,16 +101,25 @@
 </section>
 
 <section class="unit" id="unit3">
-	<h3 class="major"><span class="unitno">Unit 3</span> [EDIT: unit title]</h3>
+	<h3 class="major"><span class="unitno">Unit 3</span> Web scraping</h3>
 	
 	<div class="meta">
-		<div><span>Artefact type</span><!-- EDIT: pick one: Discussion / Technical activity / Wiki / Team meeting / Feedback / Formative quiz -->Discussion or technical activity</div>
-		<div><span>Learning outcome</span><!-- EDIT: e.g. LO1 -->LO1</div>
-		<div><span>Status</span>To add</div>
+		<div><span>Artefact type</span>Technical activity (wiki)</div>
+		<div><span>Learning outcome</span>LO2, LO3</div>
+		<div><span>Status</span>Complete</div>
 	</div>
-	<div class="placeholder"><span class="tag">ADD</span> Short description (3-4 sentences): what you did in Unit 3, what the task was, what the result showed.</div>
-	<div class="placeholder"><span class="tag">EVIDENCE</span> Evidence: a screenshot (images/unitXX.png), a code snippet, a link to your notebook or a file in this repo.</div>
-	<div class="placeholder"><span class="tag">LEARNED</span> One line on limitations, risks or opportunities in data wrangling that this unit made you think about, and any peer or tutor feedback you got.</div>
+	<p>I wrote a Python script that scrapes a practice job board, <a href="https://realpython.github.io/fake-jobs/" target="_blank" rel="noopener">Real Python&rsquo;s Fake Jobs site</a>, for roles containing the keyword &ldquo;scientist&rdquo;. It requests the page with <code>requests</code>, parses the HTML with <code>BeautifulSoup</code>, extracts the title, company and location from each matching job card, and saves the results as JSON. It found six matching jobs.</p>
+	<pre><code>jobs = []
+for job in parsed_page.select("div.card-content"):
+    title = job.select_one("h2.title").text.strip()
+    if KEYWORD in title.lower():
+        jobs.append({
+            "title": title,
+            "company": job.select_one("h3.company").text.strip(),
+            "location": job.select_one("p.location").text.strip(),
+        })</code></pre>
+	<p><strong>Evidence:</strong> <a href="files/unit03/webScrapingIDLE.py" target="_blank" rel="noopener">full script (Python)</a> and <a href="files/unit03/jobs.json" target="_blank" rel="noopener">scraped output (JSON)</a>.</p>
+	<p><strong>What I learned:</strong> scraping turns semi-structured HTML into structured data quickly, but it depends on the page&rsquo;s markup, so a change to the site&rsquo;s class names would break the script. A keyword match is also blunt: it returned a forensic scientist and an audiological scientist alongside the one data scientist role. Real sites add legal and ethical limits that a practice site does not.</p>
 </section>
 
 <section class="unit" id="unit4">
@@ -168,16 +182,39 @@
 </section>
 
 <section class="unit" id="unit7">
-	<h3 class="major"><span class="unitno">Unit 7</span> [EDIT: unit title]</h3>
+	<h3 class="major"><span class="unitno">Unit 7</span> Normalisation and database build</h3>
 	
 	<div class="meta">
-		<div><span>Artefact type</span><!-- EDIT: pick one: Discussion / Technical activity / Wiki / Team meeting / Feedback / Formative quiz -->Discussion or technical activity</div>
-		<div><span>Learning outcome</span><!-- EDIT: e.g. LO1 -->LO1</div>
-		<div><span>Status</span>To add</div>
+		<div><span>Artefact type</span>Technical activities</div>
+		<div><span>Learning outcome</span>LO2, LO3</div>
+		<div><span>Status</span>Complete</div>
 	</div>
-	<div class="placeholder"><span class="tag">ADD</span> Short description (3-4 sentences): what you did in Unit 7, what the task was, what the result showed.</div>
-	<div class="placeholder"><span class="tag">EVIDENCE</span> Evidence: a screenshot (images/unitXX.png), a code snippet, a link to your notebook or a file in this repo.</div>
-	<div class="placeholder"><span class="tag">LEARNED</span> One line on limitations, risks or opportunities in data wrangling that this unit made you think about, and any peer or tutor feedback you got.</div>
+	<h4>Normalisation task</h4>
+	<p>I took an unnormalised table of five students, in which courses, exam boards and teachers were stored as lists inside single cells, and normalised it to third normal form (3NF).</p>
+	<table>
+		<thead><tr><th>Stage</th><th>What I changed</th></tr></thead>
+		<tbody>
+			<tr><td>1NF</td><td>Split the multi-valued cells into one row per student per course (15 rows), with Student Number and Course Name as a composite key.</td></tr>
+			<tr><td>2NF</td><td>Moved student details to Student and teachers to Course. Exam Board stayed in Enrolment because Maths uses EdExcel for some students and AQA for others.</td></tr>
+			<tr><td>3NF</td><td>Separated Teacher from Course and added surrogate keys, giving four tables: Student, Teacher, Course and Enrolment.</td></tr>
+		</tbody>
+	</table>
+	<p><strong>Evidence:</strong> <a href="files/unit07/Normalisation_Writeup.pdf" target="_blank" rel="noopener">write-up (PDF)</a> and <a href="files/unit07/Normalisation_3NF.xlsx" target="_blank" rel="noopener">workbook showing each stage (Excel)</a>.</p>
+	<h4>Data build task</h4>
+	<p>I then built the four tables as a relational database in SQLite, with primary, foreign and candidate keys, CHECK constraints and secondary indexes. Deleting a student removes their enrolments (CASCADE), while a course with enrolments, or a teacher who still teaches a course, cannot be deleted (RESTRICT).</p>
+	<pre><code>CREATE TABLE Enrolment (
+    StudentNumber INTEGER NOT NULL,
+    CourseID      INTEGER NOT NULL,
+    ExamBoard     TEXT    NOT NULL,
+    PRIMARY KEY (StudentNumber, CourseID),
+    FOREIGN KEY (StudentNumber) REFERENCES Student(StudentNumber)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (CourseID) REFERENCES Course(CourseID)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+);</code></pre>
+	<p>All 18 tests passed: 12 invalid operations were rejected, five valid ones were accepted, and a join across the four tables rebuilt the original 15 rows, so no information was lost.</p>
+	<p><strong>Evidence:</strong> <a href="files/unit07/Database_Writeup.pdf" target="_blank" rel="noopener">write-up with test results (PDF)</a>, <a href="files/unit07/schema_and_data.sql" target="_blank" rel="noopener">schema and data (SQL)</a>, <a href="files/unit07/test_output.txt" target="_blank" rel="noopener">test output (text)</a> and <a href="files/unit07/PCOM7E_Database.db" target="_blank" rel="noopener">finished database (SQLite)</a>.</p>
+	<p><strong>What I learned:</strong> normalisation relies on assumptions about the data, such as whether Support is set by Exam Score, so these need to be stated. Integrity is not automatic either: SQLite leaves foreign keys off by default, so a developer who forgets to enable them could let invalid data in.</p>
 </section>
 
 <section class="unit" id="unit8">
