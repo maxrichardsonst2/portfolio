@@ -108,7 +108,7 @@
 		<div><span>Learning outcome</span>LO1, LO2, LO4</div>
 		<div><span>Status</span>Complete</div>
 	</div>
-	<p>I wrote a Python script that scrapes a practice job board, <a href="https://realpython.github.io/fake-jobs/" target="_blank" rel="noopener">Real Python&rsquo;s Fake Jobs site</a>, for roles containing the keyword &ldquo;scientist&rdquo;. It requests the page with <code>requests</code>, parses the HTML with <code>BeautifulSoup</code>, extracts the title, company and location from each matching job card, and saves the results as JSON. The task asked for the keyword &ldquo;Data Scientist&rdquo;; my broader keyword found six matching jobs, including one data scientist role.</p>
+	<p>I wrote a Python script that scrapes a practice job board, <a href="https://realpython.github.io/fake-jobs/" target="_blank" rel="noopener">Real Python&rsquo;s Fake Jobs site</a>, for roles containing the keyword &ldquo;scientist&rdquo;. It requests the page with <code>requests</code>, parses the HTML with <code>BeautifulSoup</code>, extracts the title, company and location from each matching job card, and saves the results as JSON. The task asked for the keyword &ldquo;Data Scientist&rdquo;, but the site had too few of those roles to give a useful result, so I widened the search to &ldquo;scientist&rdquo;. This found six matching jobs, including one data scientist role.</p>
 	<pre><code>jobs = []
 for job in parsed_page.select("div.card-content"):
     title = job.select_one("h2.title").text.strip()
