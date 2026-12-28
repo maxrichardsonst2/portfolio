@@ -75,15 +75,15 @@
 	<div class="meta">
 		<div><span>Artefact type</span>Collaborative discussion</div>
 		<div><span>Learning outcome</span>LO1, LO2</div>
-		<div><span>Status</span>Initial post to add</div>
+		<div><span>Status</span>Initial and summary posts to add</div>
 	</div>
-	<p>Collaborative Discussion 1 ran across Units 1 to 3 and looked at the data collection process for the Internet of Things (IoT). I replied to two peers on how far automated pipelines can be trusted to clean sensor data.</p>
+	<p>Collaborative Discussion 1 ran across Units 1 to 3 and asked us to critically evaluate the rationale behind the Internet of Things (IoT) and the opportunities, limitations and risks of collecting data at that scale, in the context of Huxley (2020). I replied to two peers on how far automated pipelines can be trusted to clean sensor data.</p>
 	<ul>
 		<li><strong>Response 1:</strong> documentation does not have to conflict with automation if raw data is kept, each cleaning step is versioned and suspicious values are flagged instead of deleted. I also argued that validating data at the edge (Shi et al., 2016) can discard the rare events the sensors exist to capture, because legitimate extremes can look like outliers (Huxley, 2020).</li>
 		<li><strong>Response 2:</strong> transparency matters more than perfect cleaning, so a data-quality report should accompany IoT outputs. I questioned whether cleaning with large language models (Zhang, Huang and Wu, 2025) suits numeric, time-based sensor errors such as drift (Teh, Kempa-Liehr and Wang, 2020).</li>
 	</ul>
 	<p><strong>Evidence:</strong> <a href="files/unit01/peer-response-1.pdf" target="_blank" rel="noopener">Peer response 1 (PDF)</a> and <a href="files/unit01/peer-response-2.pdf" target="_blank" rel="noopener">Peer response 2 (PDF)</a>. Peers&rsquo; names have been removed.</p>
-	<div class="placeholder"><span class="tag">EVIDENCE</span> Your initial post for Collaborative Discussion 1, and any replies or tutor feedback you received.</div>
+	<div class="placeholder"><span class="tag">EVIDENCE</span> Your initial post and your Unit 3 summary post for Collaborative Discussion 1, plus any replies or tutor feedback you received.</div>
 	<p><strong>What I learned:</strong> deciding what counts as an error is a judgement with consequences. Deleting extremes automatically can bias the results, and the risk may pass to the people who rely on the data.</p>
 </section>
 
@@ -105,10 +105,10 @@
 	
 	<div class="meta">
 		<div><span>Artefact type</span>Technical activity (wiki)</div>
-		<div><span>Learning outcome</span>LO2, LO3</div>
+		<div><span>Learning outcome</span>LO1, LO2, LO4</div>
 		<div><span>Status</span>Complete</div>
 	</div>
-	<p>I wrote a Python script that scrapes a practice job board, <a href="https://realpython.github.io/fake-jobs/" target="_blank" rel="noopener">Real Python&rsquo;s Fake Jobs site</a>, for roles containing the keyword &ldquo;scientist&rdquo;. It requests the page with <code>requests</code>, parses the HTML with <code>BeautifulSoup</code>, extracts the title, company and location from each matching job card, and saves the results as JSON. It found six matching jobs.</p>
+	<p>I wrote a Python script that scrapes a practice job board, <a href="https://realpython.github.io/fake-jobs/" target="_blank" rel="noopener">Real Python&rsquo;s Fake Jobs site</a>, for roles containing the keyword &ldquo;scientist&rdquo;. It requests the page with <code>requests</code>, parses the HTML with <code>BeautifulSoup</code>, extracts the title, company and location from each matching job card, and saves the results as JSON. The task asked for the keyword &ldquo;Data Scientist&rdquo;; my broader keyword found six matching jobs, including one data scientist role.</p>
 	<pre><code>jobs = []
 for job in parsed_page.select("div.card-content"):
     title = job.select_one("h2.title").text.strip()
@@ -119,7 +119,7 @@ for job in parsed_page.select("div.card-content"):
             "location": job.select_one("p.location").text.strip(),
         })</code></pre>
 	<p><strong>Evidence:</strong> <a href="files/unit03/webScrapingIDLE.py" target="_blank" rel="noopener">full script (Python)</a> and <a href="files/unit03/jobs.json" target="_blank" rel="noopener">scraped output (JSON)</a>.</p>
-	<p><strong>What I learned:</strong> scraping turns semi-structured HTML into structured data quickly, but it depends on the page&rsquo;s markup, so a change to the site&rsquo;s class names would break the script. A keyword match is also blunt: it returned a forensic scientist and an audiological scientist alongside the one data scientist role. Real sites add legal and ethical limits that a practice site does not.</p>
+	<p><strong>What I learned:</strong> scraping turns semi-structured HTML into structured data quickly, but it depends on the page&rsquo;s markup, so a change to the site&rsquo;s class names would break the script. The choice of keyword matters too: the broader term also returned roles such as forensic scientist and audiological scientist, which would need filtering out. Real sites add legal and ethical limits that a practice site does not.</p>
 </section>
 
 <section class="unit" id="unit4">
@@ -186,7 +186,7 @@ for job in parsed_page.select("div.card-content"):
 	
 	<div class="meta">
 		<div><span>Artefact type</span>Technical activities</div>
-		<div><span>Learning outcome</span>LO2, LO3</div>
+		<div><span>Learning outcome</span>LO2, LO3, LO4</div>
 		<div><span>Status</span>Complete</div>
 	</div>
 	<h4>Normalisation task</h4>
